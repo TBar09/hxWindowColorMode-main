@@ -1,6 +1,6 @@
 package hxwindowmode;
 
-#if(cpp && windows)
+#if(windows && (cpp || hl))
 import hxwindowmode.backend.WindowBackend;
 #end
 
@@ -50,7 +50,7 @@ class WindowColorMode {
 
 	@:noCompletion
 	private static inline function get_isWindows10():Bool {
-		#if(cpp && windows)
+		#if(windows && (cpp || hl))
 		return WindowBackend.getMajorWindowsVersion() < 11; //If current windows version is under Win 11
 		#else
 		return true;
@@ -61,12 +61,12 @@ class WindowColorMode {
 	 * Sets the active window to dark / light mode.
 	 * Use `setLightMode` and `setDarkMode` as shortcuts to this.
 	 *
-	 * @param   isDark		Whether to set the window to dark mode.
+	 * @param	isDark			Whether to set the window to dark mode.
 	 *
-	 * @return Whether the method was successful.
+	 * @return	Whether the method was successful.
 	 */
-	public static inline function setWindowColorMode(isDark:Bool = true):Bool {
-		#if(cpp && windows)
+	public static function setWindowColorMode(isDark:Bool = true):Bool {
+		#if(windows && (cpp || hl))
 		var isChanged:Bool = WindowBackend.setWindowColorMode(isDark);
 		if(isChanged) isDarkMode = isDark;
 
@@ -79,7 +79,7 @@ class WindowColorMode {
 	/**
 	 * Sets the window to dark mode.
 	 *
-	 * @return Whether the method was successful.
+	 * @return	Whether the method was successful.
 	 */
 	public static inline function setDarkMode():Bool {
 		return setWindowColorMode(true);
@@ -88,7 +88,7 @@ class WindowColorMode {
 	/**
 	 * Sets the window to light mode.
 	 *
-	 * @return Whether the method was successful.
+	 * @return	Whether the method was successful.
 	 */
 	public static inline function setLightMode():Bool {
 		return setWindowColorMode(false);
@@ -97,14 +97,18 @@ class WindowColorMode {
 	/**
 	 * Sets the header and/or border to a color of your choosing (Only Windows 11 supports this).
 	 *
-	 * @param   color			The color of the window border/header. organized as [R (0 to 255), G (0 to 255), B (0 to 255)].
-	 * @param   setHeader		Whether to set the header to the specified color.
-	 * @param   setBorder		Whether to set the border to the specified color.
+	 * @param	color			The color of the window border/header. organized as [R (0 to 255), G (0 to 255), B (0 to 255)].
+	 * @param	setHeader		Whether to set the header to the specified color.
+	 * @param	setBorder		Whether to set the border to the specified color.
 	 */
-	public static inline function setWindowBorderColor(color:Array<Int>, setHeader:Bool = true, setBorder:Bool = true) {
-		#if(cpp && windows)
+	public static function setWindowBorderColor(color:Array<Int>, setHeader:Bool = true, setBorder:Bool = true) {
+		#if windows
 		var colorArray:Array<Int> = color != null ? color : [255, 255, 255];
+		#if cpp
 		WindowBackend.setWindowBorderColor(colorArray, setHeader, setBorder);
+		#elseif hl
+		WindowBackend.setWindowBorderColor(colorArray[0], colorArray[1], colorArray[2], setHeader, setBorder);
+		#end
 
 		if(setHeader) windowHeaderColor = colorArray;
 		if(setBorder) windowBorderColor = colorArray;
@@ -114,12 +118,16 @@ class WindowColorMode {
 	/**
 	 * Sets the window title text to a color of your choosing (Only Windows 11 supports this).
 	 *
-	 * @param   color		The color of the window border/header. organized as [R (0 to 255), G (0 to 255), B (0 to 255)].
+	 * @param   color			The color of the window border/header. organized as [R (0 to 255), G (0 to 255), B (0 to 255)].
 	 */
-	public static inline function setWindowTitleColor(color:Array<Int>) {
-		#if(cpp && windows)
+	public static function setWindowTitleColor(color:Array<Int>) {
+		#if windows
 		var colorArray:Array<Int> = color != null ? color : [255, 255, 255];
+		#if cpp
 		WindowBackend.setWindowTitleColor(colorArray);
+		#elseif hl
+		WindowBackend.setWindowTitleColor(colorArray[0], colorArray[1], colorArray[2]);
+		#end
 
 		windowTitleColor = colorArray;
 		#end
@@ -129,10 +137,10 @@ class WindowColorMode {
 	 * Sets the window's corners, usually rounded or square shaped (Only Windows 11 supports this).
 	 * Refer to the `WindowCornerType` enum abstract for available fields.
 	 *
-	 * @param   cornerType		The corner type to use.
+	 * @param	cornerType		The corner type to use.
 	 */
-	public static inline function setWindowCornerType(?cornerType:WindowCornerType = DEFAULT) {
-		#if(cpp && windows)
+	public static function setWindowCornerType(?cornerType:WindowCornerType = DEFAULT) {
+		#if(windows && (cpp || hl))
 		WindowBackend.setWindowCornerType(cornerType);
 		windowCornerType = cornerType;
 		#end
@@ -143,7 +151,7 @@ class WindowColorMode {
 	 */
 	@:deprecated("resetScreenSize is deprecated, use redrawWindowHeader instead.")
 	public static inline function resetScreenSize() {
-		#if(cpp && windows)
+		#if(windows && (cpp || hl))
 		redrawWindowHeader();
 		WindowBackend.updateWindow();
 		#end
@@ -165,10 +173,10 @@ class WindowColorMode {
 	 * NOTE: This gets the system's current settings for the theme,
 	 * not the current window's theme. Use `isDarkMode` for that.
 	 *
-	 * @return Whether the os is in light mode.
+	 * @return	Whether the os is in light mode.
 	 */
-	public static inline function isLightTheme():Bool {
-		#if(cpp && windows)
+	public static function isLightTheme():Bool {
+		#if(windows && (cpp || hl))
 		return WindowBackend.isLightTheme();
 		#else
 		return false;
@@ -179,10 +187,10 @@ class WindowColorMode {
 	 * Checks whether the os is using dark mode.
 	 * Shortcut to `!isLightTheme()`.
 	 *
-	 * @return Whether the os is in dark mode.
+	 * @return	Whether the os is in dark mode.
 	 */
 	public static inline function isDarkTheme():Bool {
-		return !isLightTheme();
+		return (isLightTheme() == false);
 	}
 }
 

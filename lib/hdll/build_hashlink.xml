@@ -1,0 +1,43 @@
+<xml>
+	<!-- From https://github.com/Blossomical/customtitlebar/blob/main/titlebar/native/build_hl.xml -->
+	<!-- Thanks Blossomical!! -->
+
+	<pragma once="true" />
+
+	<cppflag value="HASHLINK" />
+
+	<set name="PROJECT_DIR" value="${this_dir}/src" />
+	<set name="HL_INCLUDE" value="${HASHLINK}/include" />
+	<set name="HL_BIN" value="${HASHLINK}" />
+
+	<set name="WINDOWCOLORMODE_HL_FOLDER" value="${haxelib:hxWindowColorMode}/lib/hdll/src" />
+
+	<files id="__main__">
+		<compilerflag value="-I${WINDOWCOLORMODE_HL_FOLDER}" />
+	</files>
+
+	<files id="haxe">
+		<compilerflag value="-I${WINDOWCOLORMODE_HL_FOLDER}" />
+	</files>
+
+	<files id="windowColorMode">
+		<compilerflag value="-I${WINDOWCOLORMODE_HL_FOLDER}" />
+		<file name="${WINDOWCOLORMODE_HL_FOLDER}/windowbackend_hl.cpp" />
+		<compilerflag value="-I${HASHLINK}/include" />
+	</files>
+
+	<target id="default" output="windowColorMode" toolid="dll" tool="linker">
+		<files id="windowColorMode" />
+
+		<libpath name="${HASHLINK}" if="windows" />
+		<libpath name="/usr/local/lib" if='macos' />
+
+		<lib name="libhl.lib" if="windows" />
+		<lib name="-lhl" unless="windows" />
+		<ext value=".hdll" />
+
+		<outdir name="output/windows" if="windows" />
+		<outdir name="output/linux" if="linux" />
+		<outdir name="output/mac" if="macos" />
+	</target>
+</xml>

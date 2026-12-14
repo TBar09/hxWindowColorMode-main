@@ -5,6 +5,7 @@
 	"tags": [
 		"cpp",
 		"hxcpp",
+		"hashlink",
 		"native",
 		"extern",
 		"externs",
@@ -13,9 +14,9 @@
 		"util",
 		"utilities"
 	],
-	"description": "Adds support for changing the Window header to Dark mode, Light mode, and Multiple colors.",
-	"version": "0.2.2",
-	"releasenote": "Code overhaul, Added `isLightTheme` / `isDarkTheme`, & `WindowCornerType` can be used in `setWindowCornerType`.",
+	"description": "Support for changing the Window header to Dark mode, Light mode, and Custom Colors.",
+	"version": "0.2.3",
+	"releasenote": "Hashlink Support! Source code ( + build helpers) for both ndll and hdll compiling.",
 	"classPath": "src/",
 	"contributors": [
 		"T-Bar", 

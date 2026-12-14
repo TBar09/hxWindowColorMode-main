@@ -1,0 +1,32 @@
+<xml>
+	<include name="${HXCPP}/build-tool/BuildCommon.xml"/>
+
+	<files id="common">
+		<compilerflag value="-Iinclude"/>
+
+		<file name="common/ExternalInterface.cpp"/>
+	</files>
+
+	<set name="SLIBEXT" value=".lib" if="windows"/>
+	<set name="SLIBEXT" value=".a" unless="windows"/>
+	<set name="SLIBEXT" value=".so" if="webos"/>
+
+	<set name="BUILD_EXT" value="windows" if="windows"/>
+	<set name="BUILD_EXT" value="mac" if="mac"/>
+	<set name="BUILD_EXT" value="linux" if="linux"/>
+
+	<set name="DEBUGEXTRA" value="-debug" if="fulldebug"/>
+
+	<target id="NDLL" output="hxWindowColorMode-${BUILD_EXT}" tool="linker" toolid="${STD_MODULE_LINK}">
+		<outdir name="../output/windows/${BINDIR}" if="windows"/>
+		<outdir name="../output/mac/${BINDIR}" if="mac"/>
+		<outdir name="../output/linux/${BINDIR}" if="linux"/>
+
+		<ext value=".ndll" if="windows || mac || linux"/>
+		<files id="common"/>
+	</target>
+
+	<target id="default">
+		<target id="NDLL"/>
+	</target>
+</xml>

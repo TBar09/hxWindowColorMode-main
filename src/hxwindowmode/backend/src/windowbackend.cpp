@@ -11,7 +11,6 @@
 bool nativeWindowColorMode::setWindowColorMode(bool isDarkMode)
 {
 	#ifdef HX_WINDOWS
-
 	HWND window = GetActiveWindow();
 	int isDark = (isDarkMode ? 1 : 0);
 	bool hasChanged = (DwmSetWindowAttribute(window, 19, &isDark, sizeof(isDark)) == S_OK);
