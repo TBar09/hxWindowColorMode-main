@@ -30,7 +30,7 @@ Add this to "project.xml` in your project's source code.
 
 Add this to `build.hxml`.
 ```hxml
--library hxWindowColorMode
+-lib hxWindowColorMode
 ```
 
 ## Usage
@@ -175,8 +175,13 @@ methods and variables work straight out of the box. This is the most straight-fo
 Newly added to version 0.2.3 is the addition of Hashlink support. A little more work has to be done for
 it to work, unlike the C++ target.
 
+<!--
 Go into your hxWindowColorMode haxelib folder and get the prebuilt `windowColorMode.hdll` file from `lib/prebuilt/`.
 (You can also get this file by going to the [haxelib's Github page](https://github.com/TBar09/hxWindowColorMode-main) and downloading it there!)
+-->
+
+Go into `lib/hdll/` and run the `build.bat` file. It will prompt you to enter the folder path that contains your
+copy of Hashlink (Usually called `hl.exe`).
 
 When you compiled a Hashlink executable with the hxWindowColorMode library enabled, go to where you compiled the
 HL executable and paste the hdll there.
@@ -189,8 +194,17 @@ to share the executable.
 
 Another newly added feature to version 0.2.3 is the addition of an `ndll` version of the library.
 
+<!--
 A prebuilt ndll is located in `lib/prebuilt/` and can be used with lime's [`CFFI`](https://api.haxeflixel.com/lime/system/CFFI.html) class (located in `lime.system`).
 `CFFI` has a static function named [`load`](https://api.haxeflixel.com/lime/system/CFFI.html#load) that can load a function from the ndll.
+-->
+
+Go into `lib/ndll/` and run the `build.bat`/`build-32bit.bat` file. It will then compile an ndll for windows, linux, and macos. You are most likely going
+to use the windows one (Because the others are just there for compatability reasons).
+
+The ndll can be used with lime's [`CFFI`](https://api.haxeflixel.com/lime/system/CFFI.html) class (located in `lime.system`).
+`CFFI` has a static function named [`load`](https://api.haxeflixel.com/lime/system/CFFI.html#load) that can load a function from the ndll.
+
 
 ```haxe
 /**
@@ -254,9 +268,9 @@ function destroy() {
 Here is an example of changing the window header to dark or light mode depending on the system preferences:
 ```haxe
 if(WindowColorMode.isLightTheme() == true) {
-WindowColorMode.setLightMode();
+	WindowColorMode.setLightMode();
 } else {
-WindowColorMode.setDarkMode();
+	WindowColorMode.setDarkMode();
 }
 ```
 
